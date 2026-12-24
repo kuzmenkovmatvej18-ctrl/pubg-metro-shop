@@ -360,6 +360,6 @@ async def telegram_webhook(request: Request):
     if request.headers.get("X-Telegram-Bot-Api-Secret-Token") != WEBHOOK_SECRET:
         raise HTTPException(status_code=403, detail="Forbidden")
     data = await request.json()
-    update = Update.de_json(data, telegram_app.bot)
+    update = Update.de_json(data, telegram_app.bot)    
     await telegram_app.process_update(update)
-    return {"ok": True}
+return {"ok": True}
