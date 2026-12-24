@@ -135,12 +135,13 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if data.startswith("buy:"):
         amount = int(data.split(":")[1])
         user_state[q.from_user.id] = {"amount": amount}
-        await q.edit_message_text(
+               await q.edit_message_text(
             f"🛒 PUBG METRO SHOP\n\n"
             f"🔥 Отличный выбор!\n"
             f"📦 Твой заказ: {amount:,} Metro\n"
             f"🆔 Введи свой PUBG Mobile ID ниже.\n\n"
-            f"⚡ После оплаты мы вручную доставим Metro на твой аккаунт."
+            f"⚡ После оплаты мы вручную доставим Metro на твой аккаунт.\n\n"
+            f"👥 Ожидайте добавления в друзья!"
             .replace(",", " ")
         )
         return
