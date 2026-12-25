@@ -104,9 +104,7 @@ def main_menu():
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "🪙 Добро пожаловать в PUBG METRO SHOP!\\n\\n"
-        "Выбери пакет Metro. Минимальный заказ — 1 000 000.\\n"
-        "Цена — 15 ⭐ за каждый миллион.",
+                    "Выбери пакет Metro. Минимальный заказ — 1 000 000.\nЦена — 15 ⭐ за каждый миллион.",
         reply_markup=main_menu()
     )
 
@@ -119,7 +117,7 @@ async def show_catalog(query):
         )])
     rows.append([InlineKeyboardButton("✨ Своя сумма", callback_data="custom")])
     await query.edit_message_text(
-        "🛒 Каталог PUBG METRO SHOP\\nВыбери пакет:",
+        "🛒 Каталог PUBG METRO SHOP Выбери пакет:",
         reply_markup=InlineKeyboardMarkup(rows)
     )
 
@@ -136,18 +134,17 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         amount = int(data.split(":")[1])
         user_state[q.from_user.id] = {"amount": amount}
         await q.edit_message_text(
-            f"🛒 PUBG METRO SHOP\n\n"
-            f"🔥 Отличный выбор!\n"
-            f"📦 Твой заказ: {amount:,} Metro\n"
-            f"🆔 Введи свой PUBG Mobile ID ниже.\n\n"
-            f"⚡ После оплаты мы вручную доставим Metro на твой аккаунт.\n"
+            f"🛒 PUBG METRO SHOP"
+            f"🔥 Отличный выбор!"
+            f"📦 Твой заказ: {amount:,} Metro"
+            f"🆔 Введи свой PUBG Mobile ID ниже."
             f"👥 Ожидайте добавления в друзья!".replace(",", " ")
         )
         return
     if data == "custom":
         user_state[q.from_user.id] = {"awaiting_amount": True}
         await q.edit_message_text(
-            "✨ Введи нужное количество Metro цифрами.\\n"
+            "✨ Введи нужное количество Metro цифрами."
             "Минимум — 1 000 000 Metro."
         )
         return
