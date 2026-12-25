@@ -348,6 +348,7 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         keyboard = []
 
+    
     for r in rows:
         status_value = str(r[5]) if len(r) > 5 else "awaiting_payment"
 
@@ -374,11 +375,11 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 )
             ])
 
-     await update.message.reply_text(
+    await update.message.reply_text(
         "\n".join(lines),
         reply_markup=InlineKeyboardMarkup(keyboard) if keyboard else None
     )
-telegram_app = Application.builder().token(BOT_TOKEN).build()
+
 telegram_app.add_handler(CommandHandler("start", start))
 telegram_app.add_handler(CommandHandler("admin", admin))
 telegram_app.add_handler(CallbackQueryHandler(invoice_callback, pattern=r"^invoice:"))
