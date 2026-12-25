@@ -311,6 +311,7 @@ async def successful_payment(update: Update, context: ContextTypes.DEFAULT_TYPE)
     except Exception:
         log.exception("Payment processing failed")
 
+
 async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.effective_user.id != ADMIN_ID:
         await update.message.reply_text("⛔ Нет доступа.")
@@ -319,15 +320,13 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     rows = list_orders()
 
     if not rows:
-        await update.message.reply_text(
-            "📭 Заказов пока нет."
-        )
+        await update.message.reply_text("📭 Заказов пока нет.")
         return
 
     lines = [
         "👑 PUBG METRO SHOP",
-        "━━━━━━━━━━━━━━━━━━",
-        "📦 ПОСЛЕДНИЕ ЗАКАЗЫ",
+        "━━━━━━━━━━━━━━",
+        "📂 ПОСЛЕДНИЕ ЗАКАЗЫ",
         ""
     ]
 
@@ -344,11 +343,12 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"📦 Metro: {r[3]:,}\n"
             f"⭐ Цена: {r[4]} Stars\n"
             f"📌 Статус: {status}\n"
-            "━━━━━━━━━━━━━━━━━━"
+            "━━━━━━━━━━━━━━"
         )
 
     await update.message.reply_text("\n".join(lines))
 
+telegram_app = Application.builder().token(BOT_TOKEN).build()
 telegram_app.add_handler(CommandHandler("start", start))
 telegram_app.add_handler(CommandHandler("admin", admin))
 telegram_app.add_handler(CallbackQueryHandler(invoice_callback, pattern=r"^invoice:"))
