@@ -319,9 +319,9 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not rows:
         await update.message.reply_text("Заказов пока нет.")
         return
-       lines = [
+ lines = [
         "👑 PUBG METRO SHOP",
-        "━━━━━━━━━━━━━━",
+        "━━━━━━━━━━━━━━━━━━",
         "📦 ПОСЛЕДНИЕ ЗАКАЗЫ",
         ""
     ]
@@ -339,7 +339,7 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"📦 Metro: {r[3]:,}\n"
             f"⭐ Цена: {r[4]} Stars\n"
             f"📌 Статус: {status}\n"
-            "━━━━━━━━━━━━━━"
+            "━━━━━━━━━━━━━━━━━━"
         )
 
     await update.message.reply_text("\n".join(lines))
