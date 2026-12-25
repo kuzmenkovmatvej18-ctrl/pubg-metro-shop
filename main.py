@@ -366,7 +366,7 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = []
 
     for r in rows:
-        if str(r[6]) == "paid":
+        if str(r[5]) == "paid":
             keyboard.append([
                 InlineKeyboardButton(
                     f"✅ Выполнить заказ №{r[0]}",
