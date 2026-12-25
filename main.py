@@ -332,7 +332,7 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.effective_user.id != ADMIN_ID:
         await update.message.reply_text("⛔ Нет доступа.")
         return
-
+    lines = []
     rows = list_orders()
 
     if not rows:
