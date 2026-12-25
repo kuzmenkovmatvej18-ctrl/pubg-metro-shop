@@ -138,7 +138,10 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"🔥 Отличный выбор!"
             f"📦 Твой заказ: {amount:,} Metro"
             f"🆔 Введи свой PUBG Mobile ID ниже."
-            f"👥 Ожидайте добавления в друзья!".replace(",", " ")
+          f"👥 Ожидайте добавления в друзья!".replace(",", " "),
+                        reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton("⬅️ Назад в каталог", callback_data="catalog")]
+            ])
         )
         return
     if data == "custom":
