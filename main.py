@@ -374,9 +374,10 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 )
             ])
 
-    await update.message.reply_text(
+        await update.message.reply_text(
         "\n".join(lines),
         reply_markup=InlineKeyboardMarkup(keyboard) if keyboard else None
+    )
     )
         "\n".join(lines),
         reply_markup=InlineKeyboardMarkup(keyboard) if keyboard else None
