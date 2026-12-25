@@ -346,27 +346,27 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
         ""
     ]
 
+        keyboard = []
+
     for r in rows:
+        status_value = str(r[5]) if len(r) > 5 else "awaiting_payment"
+
         status = {
-            "awaiting_payment": "🕒 Ожидает оплаты",
+            "awaiting_payment": "⏳ Ожидает оплаты",
             "paid": "💰 Оплачен",
             "completed": "✅ Выполнен"
-        }.get(str(r[5]), str(r[5]))
+        }.get(status_value, status_value)
 
         lines.append(
             f"🧾 ЗАКАЗ №{r[0]}\n"
             f"🎮 PUBG ID: {r[2]}\n"
-            f"📦 Metro: {r[3]:,}\n"
+            f"📦 Metro: {r[3]}\n"
             f"⭐ Цена: {r[4]} Stars\n"
             f"📌 Статус: {status}\n"
             "━━━━━━━━━━━━━━"
         )
 
- 
-    keyboard = []
-
-    for r in rows:
-        if str(r[5]) == "paid":
+        if status_value == "paid":
             keyboard.append([
                 InlineKeyboardButton(
                     f"✅ Выполнить заказ №{r[0]}",
@@ -378,7 +378,6 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "\n".join(lines),
         reply_markup=InlineKeyboardMarkup(keyboard) if keyboard else None
     )
-
 
 telegram_app = Application.builder().token(BOT_TOKEN).build()
 telegram_app.add_handler(CommandHandler("start", start))
