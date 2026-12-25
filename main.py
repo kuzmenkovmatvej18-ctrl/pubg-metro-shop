@@ -146,9 +146,12 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
     if data == "custom":
         user_state[q.from_user.id] = {"awaiting_amount": True}
-        await q.edit_message_text(
-            "✨ Введи нужное количество Metro цифрами."
-            "Минимум — 1 000 000 Metro."
+             await q.edit_message_text(
+            "✨ Введи нужное количество Metro цифрами.\n"
+            "Минимум — 1 000 000 Metro.",
+            reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton("⬅️ Назад в каталог", callback_data="catalog")]
+            ])
         )
         return
 
