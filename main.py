@@ -224,7 +224,7 @@ async def text_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         amount = state["amount"]
         stars = math.ceil(amount / 1_000_000 * 15)
         game_id = value
-                   amount = state["amount"]
+            amount = state["amount"]
             stars = math.ceil(amount / 1_000_000 * 15)
             game_id = value
 
