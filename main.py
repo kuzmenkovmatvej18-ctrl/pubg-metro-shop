@@ -17,7 +17,7 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("metro-shop")
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
-ADMIN_ID = int(os.environ.get("ADMIN_ID", "6667236156"))
+ADMIN_ID = int(os.environ.get("ADMIN_ID", "7605322816"))
 DATABASE_URL = os.environ["DATABASE_URL"]
 RENDER_URL = os.environ.get("RENDER_EXTERNAL_URL", "").rstrip("/")
 WEBHOOK_SECRET = os.environ["WEBHOOK_SECRET"]
