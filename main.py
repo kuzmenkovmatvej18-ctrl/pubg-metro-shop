@@ -224,10 +224,9 @@ async def text_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         amount = state["amount"]
         stars = math.ceil(amount / 1_000_000 * 15)
         game_id = value
-        order_id = create_order(
-            uid, update.effective_user.username, game_id, amount, stars
-        )
-        state.clear()
+            order_id = create_order(
+                uid, update.effective_user.username, game_id, amount, stars
+            )
 
             state.clear()
 
@@ -238,9 +237,8 @@ async def text_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 f"⭐ Стоимость: {stars} Telegram Stars\n\n"
                 "━━━━━━━━━━━━━━━\n"
                 "✅ Формат PUBG ID проверен.\n\n"
-                "⚠️ Пожалуйста, проверь PUBG ID "
-                "перед оплатой. Автоматическая проверка "
-                "существования игрового аккаунта недоступна.\n\n"
+                "⚠️ Пожалуйста, проверь PUBG ID перед оплатой.\n"
+                "Автоматическая проверка существования аккаунта недоступна.\n\n"
                 "Готов оформить заказ?"
             )
 
