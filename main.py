@@ -229,33 +229,35 @@ async def text_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         state.clear()
 
-     confirm_text = (
-    "🛒 ПРОВЕРКА ЗАКАЗА\n\n"
-    f"🎮 PUBG ID: {game_id}\n"
-    f"📦 Количество: {amount:,} Metro\n"
-    f"⭐ Стоимость: {stars} Telegram Stars\n\n"
-    "━━━━━━━━━━━━━━━\n"
-    "✅ Формат PUBG ID проверен.\n\n"
-    "⚠️ Пожалуйста, проверь PUBG ID "
-    "перед оплатой. Автоматическая проверка "
-    "существования игрового аккаунта недоступна.\n\n"
-    "Готов оформить заказ?"
-)
+            state.clear()
 
-await update.message.reply_text(
-    confirm_text,
-    reply_markup=InlineKeyboardMarkup([
-        [InlineKeyboardButton(
-            "Оплатить ⭐",
-            callback_data=f"invoice:{order_id}"
-        )],
-        [InlineKeyboardButton(
-            "Отмена",
-            callback_data="catalog"
-        )]
-    ])
-)
-return
+            confirm_text = (
+                "🛒 ПРОВЕРКА ЗАКАЗА\n\n"
+                f"🎮 PUBG ID: {game_id}\n"
+                f"📦 Количество: {amount:,} Metro\n"
+                f"⭐ Стоимость: {stars} Telegram Stars\n\n"
+                "━━━━━━━━━━━━━━━\n"
+                "✅ Формат PUBG ID проверен.\n\n"
+                "⚠️ Пожалуйста, проверь PUBG ID "
+                "перед оплатой. Автоматическая проверка "
+                "существования игрового аккаунта недоступна.\n\n"
+                "Готов оформить заказ?"
+            )
+
+            await update.message.reply_text(
+                confirm_text,
+                reply_markup=InlineKeyboardMarkup([
+                    [InlineKeyboardButton(
+                        "Оплатить ⭐",
+                        callback_data=f"invoice:{order_id}"
+                    )],
+                    [InlineKeyboardButton(
+                        "Отмена",
+                        callback_data="catalog"
+                    )]
+                ])
+            )
+            return
 
     await update.message.reply_text("Начни с кнопки «Купить Metro».", reply_markup=main_menu())
 
