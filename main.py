@@ -315,11 +315,16 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.effective_user.id != ADMIN_ID:
         await update.message.reply_text("⛔ Нет доступа.")
         return
+
     rows = list_orders()
+
     if not rows:
-        await update.message.reply_text("Заказов пока нет.")
+        await update.message.reply_text(
+            "📭 Заказов пока нет."
+        )
         return
- lines = [
+
+    lines = [
         "👑 PUBG METRO SHOP",
         "━━━━━━━━━━━━━━━━━━",
         "📦 ПОСЛЕДНИЕ ЗАКАЗЫ",
@@ -334,7 +339,7 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
         }.get(str(r[5]), str(r[5]))
 
         lines.append(
-            f"🧾 ЗАКАЗ #{r[0]}\n"
+            f"🧾 ЗАКАЗ №{r[0]}\n"
             f"🎮 PUBG ID: {r[2]}\n"
             f"📦 Metro: {r[3]:,}\n"
             f"⭐ Цена: {r[4]} Stars\n"
@@ -344,7 +349,6 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.message.reply_text("\n".join(lines))
 
-telegram_app = Application.builder().token(BOT_TOKEN).build()
 telegram_app.add_handler(CommandHandler("start", start))
 telegram_app.add_handler(CommandHandler("admin", admin))
 telegram_app.add_handler(CallbackQueryHandler(invoice_callback, pattern=r"^invoice:"))
