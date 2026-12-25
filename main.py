@@ -132,7 +132,7 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await show_catalog(q)
         return
 
-        if data.startswith("buy:"):
+    if data.startswith("buy:"):
         amount = int(data.split(":")[1])
         user_state[q.from_user.id] = {"amount": amount}
         await q.edit_message_text(
@@ -141,10 +141,9 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"📦 Твой заказ: {amount:,} Metro\n"
             f"🆔 Введи свой PUBG Mobile ID ниже.\n\n"
             f"⚡ После оплаты мы вручную доставим Metro на твой аккаунт.\n"
-            f"👥 Ожидайте добавления в друзья!"
+            f"👥 Ожидайте добавления в друзья!".replace(",", " ")
         )
         return
-
     if data == "custom":
         user_state[q.from_user.id] = {"awaiting_amount": True}
         await q.edit_message_text(
