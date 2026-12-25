@@ -319,12 +319,30 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not rows:
         await update.message.reply_text("Заказов пока нет.")
         return
-    lines = ["👑 Последние заказы:"]
+       lines = [
+        "👑 PUBG METRO SHOP",
+        "━━━━━━━━━━━━━━",
+        "📦 ПОСЛЕДНИЕ ЗАКАЗЫ",
+        ""
+    ]
+
     for r in rows:
+        status = {
+            "awaiting_payment": "🕒 Ожидает оплаты",
+            "paid": "💰 Оплачен",
+            "completed": "✅ Выполнен"
+        }.get(str(r[5]), str(r[5]))
+
         lines.append(
-            f"#{r[0]} | {r[2]} | {r[3]:,} Metro | {r[4]} ⭐ | {r[5]}".replace(",", " ")
+            f"🧾 ЗАКАЗ #{r[0]}\n"
+            f"🎮 PUBG ID: {r[2]}\n"
+            f"📦 Metro: {r[3]:,}\n"
+            f"⭐ Цена: {r[4]} Stars\n"
+            f"📌 Статус: {status}\n"
+            "━━━━━━━━━━━━━━"
         )
-    await update.message.reply_text("\\n".join(lines))
+
+    await update.message.reply_text("\n".join(lines))
 
 telegram_app = Application.builder().token(BOT_TOKEN).build()
 telegram_app.add_handler(CommandHandler("start", start))
