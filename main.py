@@ -362,7 +362,23 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "━━━━━━━━━━━━━━"
         )
 
-    await update.message.reply_text("\n".join(lines))
+ 
+    keyboard = []
+
+    for r in rows:
+        if str(r[6]) == "paid":
+            keyboard.append([
+                InlineKeyboardButton(
+                    f"✅ Выполнить заказ №{r[0]}",
+                    callback_data=f"done:{r[0]}"
+                )
+            ])
+
+    await update.message.reply_text(
+        "\n".join(lines),
+        reply_markup=InlineKeyboardMarkup(keyboard) if keyboard else None
+    )
+
 
 telegram_app = Application.builder().token(BOT_TOKEN).build()
 telegram_app.add_handler(CommandHandler("start", start))
