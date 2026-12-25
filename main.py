@@ -379,7 +379,7 @@ async def admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "\n".join(lines),
         reply_markup=InlineKeyboardMarkup(keyboard) if keyboard else None
     )
-
+telegram_app = Application.builder().token(BOT_TOKEN).build()
 telegram_app.add_handler(CommandHandler("start", start))
 telegram_app.add_handler(CommandHandler("admin", admin))
 telegram_app.add_handler(CallbackQueryHandler(invoice_callback, pattern=r"^invoice:"))
